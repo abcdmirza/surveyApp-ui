@@ -1,0 +1,60 @@
+<p-toast></p-toast>
+<div class="col-12">
+    <div class="card">
+        <h5>Create New Organization</h5>
+        <form #createOrgForm="ngForm" (ngSubmit)="createOrg(createOrgForm)">
+            <div class="p-fluid p-formgrid grid">
+                <div class="field col-12 md:col-6">
+                    <label htmlFor="name">Name</label>
+                    <input pInputText id="name" [(ngModel)]="name" name="name" placeholder="Enter name" type="text" />
+                </div>
+                <div class="field col-12 md:col-6">
+                    <label htmlFor="ShortName">ShortName</label>
+                    <input pInputText id="ShortName" [(ngModel)]="shortName" name="shortName"
+                        placeholder="Enter short name" type="text" />
+                </div>
+
+                <div class="field col-12 md:col-6">
+                    <label htmlFor="description">Description</label>
+                    <input pInputText id="description" type="text" [(ngModel)]="description" name="description"
+                        placeholder="Enter description" />
+                </div>
+                <!-- <div class="field col-12 md:col-6">
+                    <div><br>
+                        <p-checkbox [style.display]="displayDropdown ? 'none' : 'block'"
+                            (onChange)="onCheckboxChange($event)"></p-checkbox>
+                        <span *ngIf="!displayDropdown">I Have Parent Organization</span>
+                    </div>
+                    <div *ngIf="displayDropdown">
+                        <p-dropdown [options]="dropdownValues" [(ngModel)]="selectedValue" optionValue="value"
+                            placeholder="Select Parent" (ngModelChange)="onDropdownChange($event)"
+                            [ngModelOptions]="{standalone: true}"></p-dropdown>
+                    </div>
+                </div> -->
+                <div class="field col-12 md:col-6">
+                    <div class="row align-items-center">
+                      <div class="col-md-1"><br><br>
+                        <p-checkbox [style.display]="displayDropdown ? 'none' : 'block'" (onChange)="onCheckboxChange($event)"></p-checkbox>
+                        <!-- <span *ngIf="!displayDropdown" style="margin-right:15px !important;"><p style="margin-left:-15px !important;"></p>I Have Parent Organization</span> -->
+                      </div>
+                      <div class="col-md-4">
+                        <span *ngIf="!displayDropdown" >I Have a Parent Organization</span>
+                      </div>
+                    </div>
+                    <div *ngIf="displayDropdown">
+                      <p-dropdown [options]="dropdownValues" [(ngModel)]="selectedValue" optionValue="value"
+                        placeholder="Select Parent" (ngModelChange)="onDropdownChange($event)"
+                        [ngModelOptions]="{standalone: true}"></p-dropdown>
+                    </div>
+                  </div>
+
+
+
+                <div class="field col-12 md:col-2">
+                    <button pButton pRipple label="Submit" type="submit"></button>
+
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

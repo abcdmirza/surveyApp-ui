@@ -1,0 +1,42 @@
+$color_1: orange;
+$color_2:black;
+.img-detail{
+    width: 100%;
+    height: 45rem;
+   
+
+}
+.header{
+    position:relative;
+  
+    font-size: 40px;
+    font-weight: 600;
+   text-align: center;
+   text-align: center;
+
+	color: $color_1;
+    margin-top: 2rem;
+   
+   
+
+}
+
+
+
+.title-img{
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    width: 30%;
+}
+strong{
+    color: $color_2;
+    margin-left: 20px;
+}
+p{
+    text-align:start;
+    font-weight: 400;
+    margin-left: 20px;
+    margin-right: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+}

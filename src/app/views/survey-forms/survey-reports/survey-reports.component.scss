@@ -1,0 +1,20 @@
+.iframe-container {
+    position: relative;
+}
+
+.overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    /* adjust this to match the height of your footer */
+    background-color: white;
+    /* change this to match your page background color */
+    z-index: 1;
+}
+
+.iframe {
+    position: relative;
+    z-index: 0;
+}

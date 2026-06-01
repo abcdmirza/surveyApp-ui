@@ -1,0 +1,205 @@
+<p-toast></p-toast>
+<div class="grid" *ngIf="loginResponse.user?.role !== 'admin'">
+    <div class="col-12 lg:col-6">
+        <div class="card mb-0">
+            <div class="flex justify-content-between mb-3">
+                <div>
+                    <h5 class="sectionHeader">Live Survey Tracker <sup><i class="pi pi-exclamation-circle"
+                                style="font-size: 0.7rem"></i></sup></h5>
+                    <!-- <div class="text-900 font-medium text-xl"><span
+                            class="font-bold text-2xl">{{loginResponse?.user?.plan?.name | titlecase}}</span>
+                        <span class="ml-5" *ngIf="loginResponse?.user?.planDetails[0]?.teamSize">
+                            ( Team Size : {{loginResponse?.user?.planDetails[0]?.teamSize}} )
+                        </span><br>
+                    </div> -->
+                </div>
+                <!-- <p-button styleClass="p-button-info" icon="pi pi-wrench text-xl"
+                    [label]="showPlanLabel ? 'Manage Plan' : ''" (mouseenter)="showPlanLabel = true"
+                    (mouseleave)="showPlanLabel = false" routerLink="/home/plan"></p-button> -->
+            </div>
+            <!-- <span class="text-500">Subcription Expiry</span>
+            <span class="text-red-500 font-medium"> {{loginResponse?.user?.planExpiry | date : 'fullDate'}} </span> -->
+            <span class="text-500">Live Survey Count:</span>
+            <span class="text-red-500 font-medium"> {{liveSurveyTrackerRes?.liveSurveyCount}} </span><br>
+            <span class="text-500">Live Agents:</span>
+            <span class="text-red-500 font-medium"> {{liveSurveyTrackerRes?.liveAgents}} </span><br>
+            <span class="text-500">Total Agents:</span>
+            <span class="text-red-500 font-medium"> {{liveSurveyTrackerRes?.totalAgents}} </span><br>
+            <span class="text-500">Total Response Count:</span>
+            <span class="text-red-500 font-medium"> {{liveSurveyTrackerRes?.totalResponseCount}} </span><br>
+            <span class="text-500">Today Response Count:</span>
+            <span class="text-red-500 font-medium"> {{liveSurveyTrackerRes.todayResponseCount}} </span>
+        </div>
+    </div>
+    <!-- <div class="col-12 lg:col-6">
+        <div class="card mb-0">
+            <div class="flex justify-content-between mb-3">
+                <div>
+                    <h5 class="sectionHeader">Quota <sup><i class="pi pi-exclamation-circle"
+                                style="font-size: 0.7rem"></i></sup></h5>
+                    <div class="text-900 font-medium text-xl">0 k / 50 k</div>
+                </div>
+                <p-button styleClass="p-button-secondary" icon="pi pi-chart-line text-xl"
+                    [label]="showQuotaLabel ? 'Upgrade Quota' : ''" (mouseenter)="showQuotaLabel = true"
+                    (mouseleave)="showQuotaLabel = false"></p-button>
+            </div>
+            <span class="text-green-500 font-medium">50k</span>
+            <span class="text-500"> remaining</span>
+        </div>
+    </div> -->
+</div>
+<!-- <div class="card" *ngIf="loginResponse.user?.role !== 'admin' && loginResponse?.user?.plan?.name !== 'Trial'">
+    <div class="flex align-items-center justify-content-between mb-4">
+        <div>
+            <h5 class="sectionHeader">Custom Domains</h5>
+            <h6 *ngIf="!domainList?.length">You do not have custom domain, you can create one in minutes</h6>
+        </div>
+    </div>
+    <div class="flex justify-content-center flex-wrap card-container" *ngIf="!domainList?.length">
+        <div class="flex align-items-center justify-content-center col-12 lg:col-6">
+            <div class="p-inputgroup" *ngIf="!domainList?.length">
+                <input type="text" pInputText placeholder="Your Domain Name" class="w-full"
+                    [(ngModel)]="customDomainName" />
+                <span class="p-inputgroup-addon">.pieous.ai</span>
+            </div>
+        </div>
+    </div>
+    <div class="flex justify-content-center flex-wrap card-container" *ngIf="!domainList?.length">
+        <div class="flex align-items-center justify-content-center col-12 lg:col-6">
+            <p-button styleClass="p-button-info mx-1" label="Create" (onClick)="createTenantDomain()" [disabled]="!!!customDomainName"></p-button>
+        </div>
+    </div>
+    <div class="flex justify-content-center flex-wrap" *ngIf="domainList?.length">
+        <div class="flex align-items-center justify-content-between card col-12" *ngFor="let domain of domainList">
+            <div>
+                <span class="text-2xl font-bold">{{domain.name | uppercase}}</span><br>
+                <small>http://{{domain.name}}.pieous.ai</small>
+            </div>
+            <div>
+                <a href="http://{{domain.name}}.pieous.ai" target="_blank">
+                    <i class="pi pi-external-link"></i> View domain
+                </a>
+            </div>
+        </div>
+    </div>
+</div> -->
+
+<!-- <div class="grid">
+    <div class="col-12 xl:col-6">
+        <div class="card">
+            <div class="flex justify-content-between align-items-center mb-5">
+                <h5 class="sectionHeader">Best Performing Surveys <sup><i class="pi pi-exclamation-circle"
+                            style="font-size: 0.7rem"></i></sup></h5>
+                <div>
+                    <button pButton type="button" icon="pi pi-ellipsis-v"
+                        class="p-button-rounded p-button-text p-button-plain" (click)="menu.toggle($event)"></button>
+                    <p-menu #menu [popup]="true" [model]="items"></p-menu>
+                </div>
+            </div>
+            <ul *ngIf="surveyList.length > 0" class="list-none p-0 m-0">
+                <li *ngFor="let survey of surveyList; let i = index;"
+                    class="flex flex-column md:flex-row md:align-items-center md:justify-content-between mb-4">
+                    <div>
+                        <span class="text-900 font-medium mr-2 mb-1 md:mb-0">{{survey.schema.title}}</span>
+                        <div class="mt-1 text-600">created : {{survey.createdAt | date: 'mediumDate'}}</div>
+                    </div>
+                    <div class="mt-2 md:mt-0 flex align-items-center">
+                        <div class="surface-300 border-round overflow-hidden w-10rem lg:w-6rem"
+                            [ngStyle]="{height: '8px'}">
+                            <div [class]="colorCodes[i].background + ' h-full'" [ngStyle]="{width: '0%'}"></div>
+                        </div>
+                        <span [class]="colorCodes[i].text + ' ml-3 font-medium'">%0</span>
+                    </div>
+                </li>
+            </ul>
+            <div *ngIf="surveyList.length === 0">
+                <div class="card">
+                    No Data Yet
+                </div>
+                <small>Data will be shown after you create surveys and responses are evaluated</small>
+            </div>
+        </div>
+    </div>
+    <div class="col-12 xl:col-6">
+        <div class="card">
+            <div class="flex align-items-center justify-content-between mb-4">
+                <h5 class="sectionHeader">Notifications</h5>
+                <div>
+                    <button pButton type="button" icon="pi pi-ellipsis-v"
+                        class="p-button-rounded p-button-text p-button-plain" (click)="menu.toggle($event)"></button>
+                    <p-menu #menu [popup]="true" [model]="items"></p-menu>
+                </div>
+            </div>
+            <div *ngIf="loginResponse?.notifications">
+                <span class="block text-600 font-medium mb-3">TODAY</span>
+                <ul class="p-0 mx-0 mt-0 mb-4 list-none">
+                    <li class="flex align-items-center py-2 border-bottom-1 surface-border">
+                        <div
+                            class="w-3rem h-3rem flex align-items-center justify-content-center bg-blue-100 border-circle mr-3 flex-shrink-0">
+                            <i class="pi pi-dollar text-xl text-blue-500"></i>
+                        </div>
+                        <span class="text-900 line-height-3">Richard Jones
+                            <span class="text-700"> has created a <span class="text-blue-500">3-question</span>
+                                survey</span>
+                        </span>
+                    </li>
+                    <li class="flex align-items-center py-2">
+                        <div
+                            class="w-3rem h-3rem flex align-items-center justify-content-center bg-orange-100 border-circle mr-3 flex-shrink-0">
+                            <i class="pi pi-download text-xl text-orange-500"></i>
+                        </div>
+                        <span class="text-900 line-height-3">Richard Jones
+                            <span class="text-700"> has created a <span class="text-blue-500">3-question</span>
+                                survey</span>
+                        </span>
+                    </li>
+                </ul>
+
+                <span class="block text-600 font-medium mb-3">YESTERDAY</span>
+                <ul class="p-0 m-0 list-none">
+                    <li class="flex align-items-center py-2 border-bottom-1 surface-border">
+                        <div
+                            class="w-3rem h-3rem flex align-items-center justify-content-center bg-blue-100 border-circle mr-3 flex-shrink-0">
+                            <i class="pi pi-dollar text-xl text-blue-500"></i>
+                        </div>
+                        <span class="text-900 line-height-3">Richard Jones
+                            <span class="text-700"> has created a <span class="text-blue-500">3-question</span>
+                                survey</span>
+                        </span>
+                    </li>
+                    <li class="flex align-items-center py-2 border-bottom-1 surface-border">
+                        <div
+                            class="w-3rem h-3rem flex align-items-center justify-content-center bg-pink-100 border-circle mr-3 flex-shrink-0">
+                            <i class="pi pi-question text-xl text-pink-500"></i>
+                        </div>
+                        <span class="text-900 line-height-3">Richard Jones
+                            <span class="text-700"> has created a <span class="text-blue-500">3-question</span>
+                                survey</span>
+                        </span>
+                    </li>
+                </ul>
+            </div>
+            <div *ngIf="!loginResponse?.notifications">
+                <div class="card">
+                    No Data Yet
+                </div>
+                <small>Data will be shown after you have notifications coming in</small>
+            </div>
+        </div>
+
+        <div class="px-4 py-5 shadow-2 flex flex-column md:flex-row md:align-items-center justify-content-between mb-3"
+            [ngStyle]="{borderRadius: '1rem', background: 'linear-gradient(0deg, rgba(0, 123, 255, 0.5), rgba(0, 123, 255, 0.5)), linear-gradient(92.54deg, #1C80CF 47.88%, #FFFFFF 100.01%)'}">
+            <div>
+                <div class="text-blue-100 font-medium text-xl mt-2 mb-3">TAKE THE NEXT STEP</div>
+                <div class="text-white font-medium text-5xl">Pieous Beta V2</div>
+            </div>
+            <div class="mt-4 mr-auto md:mt-0 md:mr-0">
+                <a routerLink="/home"
+                    class="p-button font-bold px-5 py-3 p-button-warning p-button-rounded p-button-raised">
+                    Coming Soon..
+                </a>
+            </div>
+        </div>
+    </div>
+</div> -->
+<p-confirmDialog [style]="{width: '450px'}"></p-confirmDialog>

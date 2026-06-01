@@ -1,0 +1,51 @@
+<p-toast></p-toast>
+<div class="card-custom flex justify-content-between flex-wrap">
+    <div class="flex align-items-center justify-content-center">
+        <a routerLink="/survey-forms">
+            <p-button label="Go Back" icon="pi pi-arrow-left"
+                styleClass="p-button-info p-button-text p-0 my-3"></p-button>
+        </a>
+    </div>
+    <div class="align-items-center justify-content-center">
+        <p class="text-2xl font-bold">{{surveyByIdResponse?.survey?.schema?.title}}</p>
+        <div class="flex justify-content-between flex-wrap">
+            <div class="flex align-items-center justify-content-center">
+                <small>Multiple Choice</small><span class="pi pi-check-circle"></span>
+            </div>
+            <div class="align-items-center justify-content-center">
+                <small>Common Questions</small><span class="pi pi-users"></span>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="card">
+    <div class="flex justify-content-between flex-wrap">
+        <div class="flex align-items-center justify-content-center" style="justify-content: space-between !important;" >
+            <p class="text-xl font-bold">Responses ({{dataFromServer.length}})</p>
+            <p-button label="View Map"  styleClass="p-button-info mx-2" (onClick)="onMetricMap()" ></p-button>
+        </div>
+        <div class="flex align-items-center justify-content-center">
+            <p-menu #menu [model]="items" [popup]="true"></p-menu>
+            <p-button label="Filters" icon="pi pi-filter" styleClass="mx-2 bg-primary-reverse"
+                (click)="menu.toggle($event)"></p-button>
+            <p-button label="Export" icon="pi pi-file-excel" styleClass="p-button-info mx-2" (onClick)="generatePDF()"></p-button>
+        </div>
+    </div>
+    <!-- <p-chart type="bar" [data]="data" [options]="options" (onDataSelect)="chartDataSelect()" [responsive]="true"></p-chart> -->
+    <div id="surveyDashboardContainer"></div>
+</div>
+<p-dialog header=" Map View" [(visible)]="mapDialog" [modal]="true" [style]="{ width: '100%'}"
+    [draggable]="false" [resizable]="false"  (onHide)="onCloseDialog()">
+
+    
+        <div >
+            <h5 style="margin-right: 4px;">Select a question</h5>
+            <p-dropdown [options]="questions" [(ngModel)]="selectedQuestion" (onChange)="onQuestionChange()" placeholder="Select a Question" [editable]="true" optionLabel="name" appendTo="body"></p-dropdown>
+        </div>
+        <h5 *ngIf="isMap">{{question}}</h5>
+        <p-gmap *ngIf="isMap" [options]="optionsMap"  [overlays]="overlays" [style]="{'width':'100%','height':'100vh'}" ></p-gmap>
+    
+
+       
+    
+</p-dialog>

@@ -1,0 +1,24 @@
+<p-toolbar>
+    <div class="p-toolbar-group-start">
+        <a routerLink="/survey-forms">Go Back</a>
+    </div>
+    <div   class="p-toolbar-group-start">
+        <div class="modelSubHeaders">Start Date</div>
+        <p-calendar appendTo="body" class="ml-3" dateFormat=" dd-MM-yy" [(ngModel)]="templateStartDate" [showIcon]="true"></p-calendar>
+      </div>
+      <div   class="p-toolbar-group-end">
+        <div class="modelSubHeaders">End Date</div>
+        <p-calendar appendTo="body" class="ml-3" dateFormat="dd-MM-yy" [(ngModel)]="templateEndDate" [showIcon]="true"
+          [minDate]="templateStartDate" [disabled]="!!!templateStartDate"></p-calendar>
+      </div>
+    <div class="p-toolbar-group-end">
+        <p-button label="Reset Form" styleClass="p-button-secondary mx-2" (click)="resetSurveyFields()"></p-button>
+        <p-button *ngIf="!surveyId" label="Publish Survey" styleClass="p-button-success mx-2" (click)="publishSurvey()"></p-button>
+        <p-button  *ngIf="surveyId" label="Update Survey" styleClass="p-button-success mx-2" (click)="updateSurvey(surveyId)"></p-button>
+    </div>
+</p-toolbar>
+
+<div id="surveyCreator">
+    <survey-creator [model]="surveyCreatorModel"></survey-creator>
+</div>
+

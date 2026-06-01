@@ -1,0 +1,408 @@
+<p-table #dt [value]="surveyList" [(selection)]="selectedCustomers" dataKey="id" [rowHover]="true" [rows]="10"
+    [showCurrentPageReport]="true" [rowsPerPageOptions]="[10, 25, 50]" [loading]="loading" [paginator]="true"
+    currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries" [filterDelay]="0"
+    [globalFilterFields]="['schema.title', 'startDate', 'endDate', 'totalCount','todayCount','agentCount','live_agents_count']">
+    <ng-template pTemplate="caption">
+        <div class="table-header">
+            List of Surveys Created
+            <span class="p-input-icon-left">
+                <i class="pi pi-search"></i>
+                <!-- <input pInputText type="text" (input)="dt.filterGlobal($any($event.target).value, 'contains')" placeholder="Global Search" /> -->
+                <p-button label="Add New Survey" styleClass="p-button-success" (click)="createNewSurvey()"></p-button>
+            </span>
+        </div>
+    </ng-template>
+    <ng-template pTemplate="header">
+        <tr>
+            <th style="width: 4rem">
+                <!-- <p-tableHeaderCheckbox></p-tableHeaderCheckbox> -->
+            </th>
+            <th pSortableColumn="schema.title" style="min-width: 14rem">
+                <div class="flex justify-content-between align-items-center">
+                    Name <p-columnFilter type="text" field="schema.title" display="menu"></p-columnFilter>
+                    <p-sortIcon field="schema.title"></p-sortIcon>
+                </div>
+            </th>
+            <!-- <th pSortableColumn="country.name" style="min-width: 14rem">
+                <div class="flex justify-content-between align-items-center">
+                    Country
+                </div>
+            </th>
+            <th pSortableColumn="representative.name" style="min-width: 14rem">
+                <div class="flex justify-content-between align-items-center">
+                    Agent
+                </div>
+            </th>
+            <th pSortableColumn="date" style="min-width: 10rem">
+                <div class="flex justify-content-between align-items-center">
+                    Date
+                </div>
+            </th>
+            <th pSortableColumn="balance" style="min-width: 10rem">
+                <div class="flex justify-content-between align-items-center">
+                    Balance
+                </div>
+            </th> -->
+            <!-- <th pSortableColumn="status" style="min-width: 10rem">
+                <div class="flex justify-content-between align-items-center">
+                    Status
+                </div>
+            </th> -->
+            <!-- <th pSortableColumn="status" style="min-width: 10rem">
+                <div class="flex justify-content-between align-items-center">
+                    ACL Level
+                </div>
+            </th> -->
+            <th pSortableColumn="startDate" style="min-width: 10rem">
+                <div class="flex justify-content-between align-items-center">
+                    Start Date <p-columnFilter type="text" field="startDate" display="menu"></p-columnFilter>
+                    <p-sortIcon field="startDate"></p-sortIcon>
+                </div>
+            </th>
+            <th pSortableColumn="endDate" style="min-width: 10rem">
+                <div class="flex justify-content-between align-items-center">
+                    End Date <p-columnFilter type="text" field="endDate" display="menu"></p-columnFilter>
+                    <p-sortIcon field="endDate"></p-sortIcon>
+                </div>
+            </th>
+            <th pSortableColumn="totalCount" style="min-width: 10rem">
+                <div class="flex justify-content-between align-items-center">
+                    No. of Responses in Total <p-columnFilter type="text" field="totalCount" display="menu"></p-columnFilter>
+                    <p-sortIcon field="totalCount"></p-sortIcon>
+                </div>
+            </th>
+            <th pSortableColumn="todayCount" style="min-width: 10rem">
+                <div class="flex justify-content-between align-items-center">
+                    No. of responses Today <p-columnFilter type="text" field="todayCount" display="menu"></p-columnFilter>
+                    <p-sortIcon field="todayCount"></p-sortIcon>
+                </div>
+            </th>
+            <th pSortableColumn="agentCount" style="min-width: 10rem">
+                <div class="flex justify-content-between align-items-center">
+                    No. of Agents <p-columnFilter type="text" field="agentCount" display="menu"></p-columnFilter>
+                    <p-sortIcon field="agentCount"></p-sortIcon>
+                </div>
+            </th>
+            <th pSortableColumn="live_agents_count" style="min-width: 10rem">
+                <div class="flex justify-content-between align-items-center">
+                    Live Agents<p-columnFilter type="text" field="live_agents_count" display="menu"></p-columnFilter>
+                    <p-sortIcon field="live_agents_count"></p-sortIcon>
+                </div>
+            </th>
+
+            <!-- <th pSortableColumn="activity" style="min-width: 10rem">
+                <div class="flex justify-content-between align-items-center">
+                    Activity
+                </div>
+            </th> -->
+            <th></th>
+        </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-survey>
+        <tr class="p-selectable-row">
+            <td>
+                <!-- <p-tableCheckbox [value]="survey"></p-tableCheckbox> -->
+            </td>
+            <td  (click)="viewMetrics(survey)">
+                <span class="p-column-title">Name</span>
+                {{ survey?.schema?.title }}
+            </td>
+            <!-- <td>
+                <span class="p-column-title">Name</span>
+                {{ survey?.schema?.title }}
+            </td> -->
+            <!-- <td>
+                <span class="p-column-title">Country</span>
+                <img src="https://primefaces.org/cdn/primeng/images/demo/flag/flag_placeholder.png" [class]="'flag flag-' + survey.country?.code" style="width: 20px" />
+                <span class="ml-1 vertical-align-middle">{{ survey.country?.name }}</span>
+            </td>
+            <td>
+                <span class="p-column-title">Representative</span>
+                <img [alt]="survey.representative?.name" src="https://primefaces.org/cdn/primeng/images/demo/avatar/{{ survey?.representative?.image }}" width="32" style="vertical-align: middle" />
+                <span class="ml-1 vertical-align-middle">{{ survey?.representative?.name }}</span>
+            </td>
+            <td>
+                <span class="p-column-title">Date</span>
+                {{ survey.date | date: 'MM/dd/yyyy' }}
+            </td>
+            <td>
+                <span class="p-column-title">Balance</span>
+                {{ survey.balance | currency: 'USD':'symbol' }}
+            </td> -->
+            <!-- <td>
+                <span class="p-column-title">Status</span>
+                <p-tag [value]="survey.status" [severity]="getSeverity(survey.status)"></p-tag>
+            </td> -->
+            <!-- <td>
+                <span class="p-column-title">ACL Level</span>
+                <span [class]="'role-badge status-' + (survey.role.toString().length ? survey.role.toString().toLowerCase() : '')" [pTooltip]="(survey.role.toString().toLowerCase() === 'user') ? 'This form is available for both Admin and User' : 'This form is available for Admin Only'">{{survey.role}}</span>
+            </td> -->
+            <td>
+                <span class="p-column-title">Start Date</span>
+                {{ survey.startDate | date : 'medium' }}
+            </td>
+            <td>
+                <span class="p-column-title">End Date</span>
+                {{ survey.endDate | date : 'medium' }}
+            </td>
+            <td (click)="showresponseDialog(survey.id)">
+                <span class="p-column-title">No. of Responses in total</span>
+                {{ survey.totalCount}}
+            </td>
+            <td>
+                <span class="p-column-title">No. of responses today</span>
+                {{ survey.todayCount}}
+            </td>
+            <td>
+                <span class="p-column-title">No. of Agents</span>
+                {{ survey.agentCount}}
+            </td>
+            <td (click)="showAgentDialog(survey.id)">
+                <span class="p-column-title">Live Agents</span>
+                {{ survey.live_agents_count}}
+                <!-- <p *ngFor="let agents of survey.current_agents"><span>{{agents.length}}</span></p> -->
+            </td>
+            <!-- <td>
+                <span class="p-column-title">Activity</span>
+                <p-progressBar [value]="0" [showValue]="false"
+                    pTooltip="This is the Percentage of Quota Filled!"></p-progressBar>
+            </td> -->
+            <td style="text-align: center">
+                <!-- <button pButton type="button" class="p-button-secondary m-1" icon="pi pi-copy" pTooltip="Copy Public URL" (click)="runSurvey(survey)"></button> -->
+                <!-- <button pButton type="button" class="p-button-secondary" label="Edit Agent" (onClick)="addOrRemoveAgent(survey)"></button> -->
+        <p-button label="Edit Agent" styleClass="p-button-info" (onClick)="addOrRemoveAgent(survey)"></p-button><p></p>
+                    <p-button label="Edit" icon="pi pi-pencil" class="p-button-sm p-button-secondary" (click)="editSurvey(survey)"></p-button>
+                <!-- <button pButton type="button" class="p-button-secondary m-1" icon="pi pi-external-link"
+                    pTooltip="Run Survey" (click)="runSurvey(survey)"></button> -->
+                <!-- <button pButton type="button" class="p-button-info m-1" icon="pi pi-chart-bar"
+                    pTooltip="View Metrics" (click)="viewMetrics(survey)"></button> -->
+                    <!-- <button pButton type="button" class="p-button-info m-1" icon="pi pi-map-marker"
+                    pTooltip="Agent Map View" tooltipPosition="top" (click)="showAgentDialog(survey.id)"></button> -->
+
+                    <!-- <button pButton type="button" class="p-button-info" label="Edit Agent"
+                      (onClick)="addOrRemoveAgent(survey)"></button> -->
+            </td>
+        </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+        <tr>
+            <td colspan="8">No customers found.</td>
+        </tr>
+    </ng-template>
+</p-table>
+
+<p-dialog header="Create Survey" [(visible)]="showCreateFormDialog" [modal]="true" [style]="{ width: '40vw' }"
+    [draggable]="false" [resizable]="false">
+    <div>
+        <p>Please Select Survey Type</p>
+        <div class="card flex justify-content-center">
+            <div class="flex flex-column gap-3 w-full">
+                <div *ngFor="let surveyType of surveyTypes" class="field-checkbox card justify-content-between gap-5"
+                    [ngClass]="{'selected': selectedSurveyType === surveyType}">
+
+                    <div class="flex">
+                        <p-radioButton [inputId]="surveyType.key" name="surveyType" [value]="surveyType"
+                            [(ngModel)]="selectedSurveyType"></p-radioButton>
+                        <label [for]="surveyType.key" class="ml-2 text-xl font-bold">{{ surveyType.name }}</label>
+                    </div>
+                    <div class="flex">
+                        <p-button label="Select" icon="pi pi-arrow-right" iconPos="right"
+                            routerLink="/survey-forms/create" *ngIf="selectedSurveyType === surveyType"></p-button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <span class="pi pi-exclamation-circle mx-2"></span><span>Please note that the selection cannot be reverted once
+            you confirm.</span>
+    </div>
+</p-dialog>
+
+<p-dialog header="Response Map View" [(visible)]="responseDialog" [modal]="true" [style]="{ width: '100%' }"
+    [draggable]="false" [resizable]="false"  (onHide)="onCloseDialog()">
+
+    <p-table #responseMapTable [value]="requiredData" [rows]="10" [paginator]="true"
+    [globalFilterFields]="['id','survey','user','createdAt','updatedAt']"
+    responsiveLayout="scroll"  [rowHover]="true" dataKey="id"
+    currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+    [showCurrentPageReport]="true" sortMode="multiple" [loading]="loading" (onFilter)="tableDataFunction()">
+    <ng-template pTemplate="caption">
+        <div class="flex align-items-center justify-content-between">
+            <h5 class="m-0"></h5>
+            <!-- <span class="p-input-icon-left">
+                <i class="pi pi-search"></i>
+                <input pInputText type="text"
+                    (input)="responseMapTable.filterGlobal($any($event.target).value, 'contains')"
+                    placeholder="search" />
+            </span> -->
+        </div>
+    </ng-template>
+    <ng-template pTemplate="header">
+        <tr>
+            <!-- <th style="width: 3rem">
+                <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+
+            </th> -->
+
+            <!-- <th >id
+                <p-columnFilter type="text" field="id" display="menu"></p-columnFilter>
+
+            </th>
+            <th >Survey Id
+                <p-columnFilter type="text" field="survey" display="menu"></p-columnFilter>
+
+            </th> -->
+            <!-- <th pSortableColumn="serialNumber">serial Number
+                <p-columnFilter type="text" field="serialNumber" display="menu"></p-columnFilter>
+                
+            </th> -->
+            <th pSortableColumn="agentNumber">Agent Contact Number
+                <p-columnFilter type="text" field="agentNumber" display="menu"  appendTo="body"></p-columnFilter>
+                <p-sortIcon field="agentNumber"></p-sortIcon>
+                
+            </th>
+            <th pSortableColumn="agentName">Agent name
+                <p-columnFilter type="text" field="agentName" display="menu"  appendTo="body"></p-columnFilter>
+                <p-sortIcon field="agentName"></p-sortIcon>
+                
+            </th>
+            <th pSortableColumn="createdAt_filter">Response date
+                <p-columnFilter type="date" field="createdAt" display="menu"  appendTo="body"></p-columnFilter>
+                <p-sortIcon field="createdAt"></p-sortIcon>
+                
+            </th>
+            <!-- <th pSortableColumn="updatedAt_filter">updated Date
+                <p-columnFilter type="text" field="updatedAt_filter" display="menu"></p-columnFilter>
+
+            </th> -->
+
+        </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-product>
+        <tr >
+
+            <!-- <td>{{product.id}}</td>
+            <td>{{product.survey}}</td> -->
+            <!-- <td>{{product.serialNumber}}</td> -->
+            <td>{{product.agentNumber}}</td>
+            <td>{{product.agentName}}</td>
+            <td>{{product.createdAt_filter }}</td>
+            <!-- <td>{{product.updatedAt_filter}}</td> -->
+
+        </tr>
+    </ng-template>
+    <ng-template pTemplate="summary">
+        <!-- <div class="flex  justify-content-between flex-column ">
+            <p>{{'IN_TOTAL_THERE_ARE'| translate}} {{appVerificationModel ? appVerificationModel.length : 0 }} {{'VERIFICATION_APPLICATIONS_ADDED'| translate}}.
+            </p>
+
+        </div> -->
+    </ng-template>
+</p-table>
+
+
+        <p-gmap *ngIf="isMap" [options]="options"  [overlays]="overlays" [style]="{'width':'100%','height':'80vh'}" ></p-gmap>
+
+
+</p-dialog>
+<p-dialog header="Agent Live Tracker" [(visible)]="agentDialog" [modal]="true" [style]="{ width: '100%' }"
+    [draggable]="false" [resizable]="false"  (onHide)="onCloseDialog()">
+
+    <p-table #agentMapTable [value]="requiredAgentData" [rows]="10" [paginator]="true"
+    [globalFilterFields]="['id','survey','user','createdAt','updatedAt']"
+    responsiveLayout="scroll"  [rowHover]="true" dataKey="id"
+    currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries"
+    [showCurrentPageReport]="true" sortMode="multiple" [loading]="loading" (onFilter)="agentMapData()">
+    <ng-template pTemplate="caption">
+        <div class="flex align-items-center justify-content-between">
+            <h5 class="m-0"></h5>
+            <!-- <span class="p-input-icon-left">
+                <i class="pi pi-search"></i>
+                <input pInputText type="text"
+                    (input)="responseMapTable.filterGlobal($any($event.target).value, 'contains')"
+                    placeholder="search" />
+            </span> -->
+        </div>
+    </ng-template>
+    <ng-template pTemplate="header">
+        <tr>
+            <!-- <th style="width: 3rem">
+                <p-tableHeaderCheckbox></p-tableHeaderCheckbox>
+
+            </th> -->
+
+
+            <th pSortableColumn="agentNumber">Agent Contact
+                <p-columnFilter type="text" field="agentNumber" display="menu"  appendTo="body"></p-columnFilter>
+                <p-sortIcon field="agentNumber"></p-sortIcon>
+                
+            </th>
+            <th pSortableColumn="agentName">Agent Name
+                <p-columnFilter type="text" field="agentName" display="menu"  appendTo="body"></p-columnFilter>
+                <p-sortIcon field="agentName"></p-sortIcon>
+                
+            </th>
+            <th pSortableColumn="responseCount">Total Response
+                <p-columnFilter type="text" field="responseCount" display="menu"  appendTo="body"></p-columnFilter>
+                <p-sortIcon field="responseCount"></p-sortIcon>
+                
+            </th>
+            <th pSortableColumn="todayCount">Responses Today
+                <p-columnFilter type="text" field="todayCount" display="menu"  appendTo="body"></p-columnFilter>
+                <p-sortIcon field="todayCount"></p-sortIcon>
+                
+            </th>
+            <th pSortableColumn="timeSinceLastResponse">Time since Login
+                <p-columnFilter type="text" field="timeSinceLastResponseValue" display="menu"  appendTo="body"></p-columnFilter>
+                <p-sortIcon field="timeSinceLastResponse"></p-sortIcon>
+                
+            </th>
+            <!-- <th pSortableColumn="createdAt_filter">Created date
+                <p-columnFilter type="date" field="createdAt" display="menu"></p-columnFilter>
+                <p-sortIcon field="createdAt"></p-sortIcon>
+                
+            </th> -->
+            <!-- <th pSortableColumn="updatedAt_filter">updated Date
+                <p-columnFilter type="text" field="updatedAt_filter" display="menu"></p-columnFilter>
+
+            </th> -->
+
+        </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-product>
+        <tr >
+            <td>{{product.agentNumber}}</td>
+            <td>{{product.agentName}}</td>
+            <td>{{product.responseCount}}</td>
+            <td>{{product.todayCount}}</td>
+            <td>{{product.timeSinceLastResponseValue}}</td>
+            <!-- <td>{{product.createdAt_filter }}</td> -->
+            <!-- <td>{{product.updatedAt_filter}}</td> -->
+
+        </tr>
+    </ng-template>
+    <ng-template pTemplate="summary">
+        <!-- <div class="flex  justify-content-between flex-column ">
+            <p>{{'IN_TOTAL_THERE_ARE'| translate}} {{appVerificationModel ? appVerificationModel.length : 0 }} {{'VERIFICATION_APPLICATIONS_ADDED'| translate}}.
+            </p>
+
+        </div> -->
+    </ng-template>
+
+</p-table>
+<div *ngIf='isAgentSelected' >
+    <h6>Filter location by date for this Agent</h6>
+<div  style="display: flex;justify-content: space-between;max-width: 590px;margin-top: 10px;margin-bottom: 10px; align-items: end;flex-wrap: wrap;">
+    
+    <div><h6>start date:</h6><p-calendar [(ngModel)]="startDate" [showIcon]="true"  appendTo="body"></p-calendar></div>
+    <div><h6>end date:</h6><p-calendar [(ngModel)]="endDate" [showIcon]="true"  appendTo="body"></p-calendar></div>
+    <p-button label="Submit" (click)="filterByDate()"></p-button>
+</div>
+</div>
+
+
+
+        <p-gmap *ngIf="isMapAgent" [options]="optionsAgent"  [overlays]="overlaysAgent" [style]="{'width':'100%','height':'80vh'}" ></p-gmap>
+
+
+</p-dialog>
+

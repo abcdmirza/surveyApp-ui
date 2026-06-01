@@ -1,0 +1,197 @@
+<p-toast></p-toast>
+<div class="grid">
+    <div class="col-12 lg:col-4">
+        <div class="card mb-0">
+            <div class="flex justify-content-between mb-3">
+                <div>
+                    <h5 class="sectionHeader">Plan <sup><i class="pi pi-exclamation-circle"
+                                style="font-size: 0.7rem"></i></sup></h5>
+                    <div class="text-900 font-medium text-xl" *ngIf="loginResponse.user?.role !== 'admin'"><span
+                            class="font-bold text-2xl">{{loginResponse?.user?.plan?.name | titlecase}}</span>
+                        <span class="ml-5" *ngIf="loginResponse?.user?.planDetails[0]?.teamSize">
+                            ( Team Size : {{loginResponse?.user?.planDetails[0]?.teamSize}} )
+                        </span><br>
+                    </div>
+                    <div class="text-900 font-medium text-xl" *ngIf="loginResponse.user?.role === 'admin'">
+                        Demo
+                    </div>
+                </div>
+            </div>
+            <span class="text-500">Subcription Expiry</span>
+            <span class="text-red-500 font-medium"> {{loginResponse?.user?.planExpiry | date : 'fullDate'}} </span>
+        </div>
+    </div>
+    <div class="col-12 lg:col-4">
+        <div class="card mb-0">
+            <div class="flex justify-content-between mb-3">
+                <div>
+                    <h5 class="sectionHeader">Current Team <sup><i class="pi pi-exclamation-circle"
+                                style="font-size: 0.7rem"></i></sup></h5>
+                    <div class="text-900 font-medium text-xl">{{loginResponse?.user?.agents?.length}} Agents</div>
+                </div>
+            </div>
+            <span class="text-green-500 font-medium">
+                {{loginResponse?.user?.planDetails[0]?.teamSize - loginResponse?.user?.agents?.length}}
+            </span>
+            <span class="text-500"> remaining</span>
+        </div>
+    </div>
+    <div class="col-12 lg:col-4">
+        <div class="card mb-0">
+            <div class="flex justify-content-between mb-3">
+                <div>
+                    <h5 class="sectionHeader">Active Now <sup><i class="pi pi-exclamation-circle"
+                                style="font-size: 0.7rem"></i></sup></h5>
+                    <div class="text-900 font-medium text-xl">0 Agents</div>
+                </div>
+            </div>
+            <br>
+            <span class="text-green-500 font-medium"></span>
+            <span class="text-500"></span>
+        </div>
+    </div>
+</div>
+<p-toolbar>
+    <div class="p-toolbar-group-start">
+        <a routerLink="/home">Go Back</a>
+    </div>
+    <div class="p-toolbar-group-end">
+        <a [href]="mobileApkURl" download="Pieous">
+            <p-button label="Download Mobile APK" styleClass="p-button-prrimary mx-2"></p-button>
+        </a>
+        <p-button label="Add Agent" styleClass="p-button-secondary mx-2"
+            (onClick)="onClickNewAgentAdd()"></p-button>
+    </div>
+</p-toolbar>
+<p-table #dt [value]="userList" [(selection)]="selectedUsers" dataKey="id" [rowHover]="true" [rows]="10"
+    [showCurrentPageReport]="true" [rowsPerPageOptions]="[10, 25, 50]" [paginator]="true"
+    currentPageReportTemplate="Showing {first} to {last} of {totalRecords} entries" [filterDelay]="0"
+    [globalFilterFields]="['name', 'country.name', 'representative.name', 'status']">
+    <ng-template pTemplate="caption">
+        <div class="table-header">
+            List of Agents Created
+        </div>
+    </ng-template>
+    <ng-template pTemplate="header">
+        <tr>
+            <th style="width: 4rem">
+                <!-- <p-tableHeaderCheckbox></p-tableHeaderCheckbox> -->
+            </th>
+            <th pSortableColumn="name" style="min-width: 5rem">
+                <div class="flex justify-content-between align-items-center">
+                    Profile
+                </div>
+            </th>
+            <th pSortableColumn="name" style="min-width: 14rem">
+                <div class="flex justify-content-between align-items-center">
+                    Name
+                </div>
+            </th>
+            <th pSortableColumn="status" style="min-width: 10rem">
+                <div class="flex justify-content-between align-items-center">
+                    Role
+                </div>
+            </th>
+            <th pSortableColumn="status" style="min-width: 10rem">
+                <div class="flex justify-content-between align-items-center">
+                    Has Logged In
+                </div>
+            </th>
+            <th pSortableColumn="status" style="min-width: 10rem">
+                <div class="flex justify-content-between align-items-center">
+                    Created At
+                </div>
+            </th>
+            <th pSortableColumn="status" style="min-width: 10rem">
+                <div class="flex justify-content-between align-items-center">
+                    Updated At
+                </div>
+            </th>
+            <th></th>
+        </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-agent let-rowIndex="rowIndex">
+        <tr class="p-selectable-row">
+            <td>
+                <!-- <p-tableCheckbox [value]="agent"></p-tableCheckbox> -->
+            </td>
+            <td>
+                <span class="p-column-title">Profile</span>
+                <img [src]="'https://i.pravatar.cc/45?img='+ agent.createdAt.slice(14, 16)" alt="profile-img" style="border-radius: 50%;">
+            </td>
+            <td>
+                <span class="p-column-title">Name</span>
+                {{ agent?.name }}
+            </td>
+            <td>
+                <span class="p-column-title">Role</span>
+                <span
+                    [class]="'role-badge status-' + (agent.role.toString().length ? agent.role.toString().toLowerCase() : '')">{{agent.role}}</span>
+            </td>
+            <td>
+                <span class="p-column-title">Has Logged In</span>
+                <span
+                    [class]="'role-badge status-' + (agent.isLoggedIn ? agent.isLoggedIn : false)">{{agent.isLoggedIn ? agent.isLoggedIn : false}}</span>
+            </td>
+            <td>
+                <span class="p-column-title">Created At</span>
+                {{ agent.createdAt | date : 'medium' }}
+            </td>
+            <td>
+                <span class="p-column-title">Updated At</span>
+                {{ agent.createdAt | date : 'medium' }}
+            </td>
+            <td style="text-align: center">
+
+            </td>
+        </tr>
+    </ng-template>
+    <ng-template pTemplate="emptymessage">
+        <tr>
+            <td colspan="8">No customers found.</td>
+        </tr>
+    </ng-template>
+</p-table>
+<p-toolbar>
+    <div class="p-toolbar-group-start">
+        Note : Only the Agents registered on this page will be able to login to mobile app. (There is no registration on mobile app)
+    </div>
+</p-toolbar>
+
+<p-dialog header="Add New Agent" [(visible)]="agentModalVisible" [modal]="true" [style]="{ width: '35vw' }"
+    [draggable]="false" [resizable]="false">
+    <div class="card p-fluid" [formGroup]="agentRegistrationForm">
+        <div *ngIf="!isFormValidated">
+            <label for="name" class="block text-900 text-xl font-medium mb-1">Name</label>
+            <input id="name" type="text" formControlName="name" placeholder="Full Name" pInputText class="w-full mb-3"
+                style="padding:1rem">
+            <label for="mobile" class="block text-900 text-xl font-medium mb-1">Mobile</label>
+            <div class="p-inputgroup w-full mb-3">
+                <span class="p-inputgroup-addon">
+                    +91
+                </span>
+                <input pInputText placeholder="Mobile Number" formControlName="mobile" minlength="10" maxlength="10" />
+            </div>
+            <div class="mt-5">
+                <button pButton pRipple label="Continue" class="w-full p-3 text-xl" (click)="onSubmit()"></button>
+            </div>
+        </div>
+        <div *ngIf="isFormValidated">
+            <label for="mobile" class="block text-900 text-xl font-medium mb-1">Mobile</label>
+            <div class="p-inputgroup w-full mb-3">
+                <span class="p-inputgroup-addon">
+                    +91
+                </span>
+                <input pInputText placeholder="Mobile Number" formControlName="mobile" minlength="10" maxlength="10" />
+            </div>
+
+            <label for="otp" class="block text-900 text-xl font-medium mb-1">OTP</label>
+            <input id="otp" type="text" formControlName="otp" placeholder="Enter OTP" pInputText class="w-full mb-3"
+                style="padding:1rem">
+            <div class="mt-5">
+                <button pButton pRipple label="Register" class="w-full p-3 text-xl"
+                    (click)="submitAgentRegistartionForm()"></button>
+            </div>
+        </div>
+    </div>
+</p-dialog>

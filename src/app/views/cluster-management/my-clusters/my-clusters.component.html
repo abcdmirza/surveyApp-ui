@@ -1,0 +1,33 @@
+<div class="card-custom flex justify-content-between flex-wrap">
+    <div class="flex align-items-center justify-content-center">
+        <a routerLink="/survey-forms">
+            <p-button label="Go Back" icon="pi pi-arrow-left"
+                styleClass="p-button-info p-button-text p-0 my-3"></p-button>
+        </a>
+    </div>
+    <div class="flex align-items-center justify-content-center">
+        <ng-container *ngIf="!isEditingStructure">
+            <p-button label="Edit Structure" styleClass="p-button-secondary" (click)="isEditingStructure = true"></p-button>
+          </ng-container>
+          <ng-container *ngIf="isEditingStructure">
+            <p-button label="Cancel" styleClass="p-button-outlined p-button-secondary mx-1" (click)="isEditingStructure = false"></p-button>
+            <p-button label="Save" styleClass="p-button-secondary mx-1" (click)="isEditingStructure = false"></p-button>
+          </ng-container>
+    </div>
+</div>
+<div class="flex flex-wrap">
+    <div class="card-custom col-12 overflow-auto background-dot-pattern" [ngClass]="{'md:col-9': isEditingStructure}">
+        <p-organizationChart [value]="data" selectionMode="single" (onNodeSelect)="nodeSelected($event.node)">
+            <ng-template let-node pTemplate="person">
+                <div class="p-2 text-center" [ngClass]="{'selected-node': node === selectedNode}" (click)="selectedDivNode(node)">
+                    <!-- <img [src]="node?.data?.image" class="mb-3 w-3rem h-3rem" /> -->
+                    <div class="font-bold">{{ node.data?.name }}</div>
+                    <div>{{ node.data?.title }}</div>
+                </div>
+            </ng-template>
+        </p-organizationChart>
+    </div>
+    <div class="col-12 md:col-3 card-custom" *ngIf="isEditingStructure">
+
+    </div>
+</div>

@@ -1,0 +1,40 @@
+<div class="profile-container">
+    <div class="profile-header">
+      <h2>My Profile</h2>
+    </div>
+    <div class="profile-body">
+      <div class="personal-info">
+        <h3>Personal Information</h3>
+        <div class="p-grid p-dir-col">
+          <div class="p-field p-col-12 p-md-6">
+            <label for="fullName">Full Name</label>
+            <input id="fullName" pInputText [(ngModel)]="fullName" disabled />
+          </div>
+          <div class="p-field p-col-12">
+            <label for="email">Email</label>
+            <input id="email" pInputText [(ngModel)]="email" disabled />
+          </div>
+          <!-- Additional personal information fields -->
+        </div>
+      </div>
+      <div class="plan-details">
+        <h3>Plan Details</h3>
+        <div class="p-grid p-dir-col">
+          <div class="p-field p-col-12 p-md-6">
+            <label for="planName">Plan Name</label>
+            <input id="planName" pInputText [(ngModel)]="planName" disabled />
+          </div>
+          <div class="p-field p-col-12 p-md-6">
+            <label for="expiryDate">Expiry Date</label>
+            <input id="expiryDate" pInputText [(ngModel)]="expiryDate" disabled />
+          </div>
+          <div class="p-field p-col-12">
+            <label for="planDescription">Plan Description</label>
+            <textarea id="planDescription" pInputTextarea [(ngModel)]="planDescription" disabled></textarea>
+          </div>
+          <!-- Additional plan details fields -->
+        </div>
+      </div>
+      <!-- Additional sections and content -->
+    </div>
+  </div>

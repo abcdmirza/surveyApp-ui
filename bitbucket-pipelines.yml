@@ -1,0 +1,32 @@
+image: atlassian/default-image:3
+options:
+  docker: true
+  size: 2x
+
+pipelines:
+  branches:
+    develop/*:
+      - step:
+          name: Build and Push
+          deployment: Test
+          script:
+            - BITBUCKET_COMMIT_SHORT=$(echo $BITBUCKET_COMMIT | cut -c1-7)
+            - echo ${BITBUCKET_COMMIT_SHORT}
+            - IMAGE_NAME=${DOCKERHUB_USERNAME}/${BITBUCKET_REPO_SLUG}
+            - echo ${IMAGE_NAME}
+            - VERSION=$BITBUCKET_COMMIT_SHORT
+            - IMAGE_NAME=${DOCKERHUB_USERNAME}/${BITBUCKET_REPO_SLUG}:${VERSION}
+            - docker build . --file Dockerfile --tag ${IMAGE_NAME}
+            - echo ${DOCKERHUB_PASSWORD} | docker login --username $DOCKERHUB_USERNAME --password-stdin
+            - echo ${IMAGE_NAME}
+            - docker push "${IMAGE_NAME}"
+          services:
+            - docker
+          caches:
+            - docker
+
+definitions:
+  services:
+    docker:
+      memory: 7168
+

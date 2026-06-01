@@ -1,0 +1,27 @@
+$color_1: orange;
+$color_2:black;
+
+.title {
+	text-align: center;
+	font-weight: 600;
+	color: $color_1;
+    margin-top: 2rem;
+}
+.title-img{
+    display: block;
+    margin-left: auto;
+    margin-right: auto;
+    width: 30%;
+}
+strong{
+    color: $color_2;
+    margin-left: 20px;
+}
+p{
+    text-align:start;
+    font-weight: 400;
+    margin-left: 20px;
+    margin-right: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
